@@ -1,0 +1,56 @@
+{
+  "id": "WB-008",
+  "head": "438340105ff4abbe153ca5f3ae0f471c8af05b11",
+  "openIssues": [],
+  "risks": "普通数据数组范围。源码注释将 for...of 误列为跳过空洞，实测空洞迭代为 undefined。实际使用 Object.hasOwn 正确，不影响验收。",
+  "review": {
+    "head": "438340105ff4abbe153ca5f3ae0f471c8af05b11",
+    "result": "pass",
+    "evidence": "Muse 同 SHA 静态初审，Codex 隔离复测。唯一派单 7890592134、自然调度、独立创建及回读 PR #11 核对一致。"
+  },
+  "skills": {
+    "不适用：纯算法以独立穷举替代专项设计技能": {
+      "status": "not-applicable",
+      "evidence": "纯算法无界面，独立枚举所有连续子数组验证。"
+    }
+  },
+  "plugins": {
+    "GitHub CLI": {
+      "status": "used",
+      "evidence": "WB-1 gh pr create 与 gh pr view 11 均退出 0，回读完整 head 一致。",
+      "probe": "gh 2.108.0，gh api user 与仓库所有者匹配"
+    }
+  },
+  "tests": {
+    "连续段及缺失中断": {
+      "status": "pass",
+      "evidence": "node --test demo/streak.test.mjs 退出 0，12/12，末段及 null 中断正确。"
+    },
+    "非法输入与冻结数组": {
+      "status": "pass",
+      "evidence": "冻结数组、原型补位空洞、非法尾值、包装布尔等均符合预期。"
+    },
+    "三值数组独立穷举": {
+      "status": "pass",
+      "evidence": "冻结长度 0 到 8 的全部三值数组，独立枚举所有连续子数组，9841/9841 一致。"
+    },
+    "范围及空白检查": {
+      "status": "pass",
+      "evidence": "单提交父节点 502312c，仅新增指定两文件，模式 100644，git diff --check 退出 0。"
+    }
+  },
+  "challenges": {
+    "Muse 质疑计划与实现": {
+      "status": "resolved",
+      "evidence": "Muse 质疑空洞及原型补位，静态审查后终审实测继承值仍抛 TypeError。"
+    },
+    "WorkBuddy 质疑验收和派单": {
+      "status": "resolved",
+      "evidence": "WB-1 核对所有者、唯一派单与基线，显式 undefined 与空数组分别抛 TypeError 和返回 0。"
+    },
+    "Codex 反查初审和实现": {
+      "status": "resolved",
+      "evidence": "Codex 验证不能因长前缀提前返回，10000 个 true 后接 false 和 undefined 抛 TypeError，十万全真得十万。"
+    }
+  }
+}
