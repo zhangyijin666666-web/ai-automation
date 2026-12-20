@@ -28,3 +28,7 @@ Muse 在 #3 派单 7878146868，基线 9623deea。WorkBuddy 本地单次计划 0
 ## WB-004 交付与独立 PR 分项验收（2026-12-20）
 
 Muse 只读派单，Codex 转发 #3 评论 7878850956，唯一且与基线 13ae6fcc 一致。10:20 由 Codex 触发 WorkBuddy 长期任务，未验证原生十分钟周期。WB-1 独立推送 5a07f52090ffb7c7ccdb2b00d0550ef8be974b8e，仅新增 checks/WB-004.md，五字段与格式核验通过。Muse 会话只读初审通过，Codex 终审合并 #8（4a0415e9）。连接器停在确认表单，Codex 代开，独立开 PR 未通过。下次需验证官方授权下独立创建及远端查重。
+
+## WB-005 官方 CLI 复验通过（2026-12-20）
+
+Muse 生成派单，Codex 同步 #3 唯一评论 7879159823，基线 b53e0df。Codex 触发长期任务后，WB-1 自测并普通推送，使用 gh pr create 创建 #9，gh pr view 回读 fde66fc7cfb9a2c0c9b47661c2fe9d22f9bed427，与本地和远端一致。仅新增 checks/WB-005.md，五字段及 git diff --check 通过。Muse 初审通过，Codex 终审合并至 61ebb814。共享账号下以运行日志和 PR 交叉核验执行者。无需表单确认，未验证原生十分钟周期。
